@@ -319,13 +319,16 @@ final class learner_training {
      */
     private static function programs(array &$result, \stdClass $subject): void {
         global $DB;
+        // Training Pathways 1.1.1 renamed its tables from local_tp_* to local_trainingpathways_*.
+        $p = $DB->get_manager()->table_exists('local_trainingpathways_assignments') ?
+            'local_trainingpathways_' : 'local_tp_';
         if (
             !self::available([
-            'local_tp_assignments' => ['id', 'userid', 'pathwayid', 'status', 'targetdate'],
-            'local_tp_pathways' => ['id', 'name'],
-            'local_tp_stages' => ['id', 'pathwayid'],
-            'local_tp_tasks' => ['id', 'stageid', 'required', 'tasktype', 'courseid'],
-            'local_tp_progress' => ['assignmentid', 'taskid', 'userid', 'status', 'signedoffby'],
+            $p . 'assignments' => ['id', 'userid', 'pathwayid', 'status', 'targetdate'],
+            $p . 'pathways' => ['id', 'name'],
+            $p . 'stages' => ['id', 'pathwayid'],
+            $p . 'tasks' => ['id', 'stageid', 'required', 'tasktype', 'courseid'],
+            $p . 'progress' => ['assignmentid', 'taskid', 'userid', 'status', 'signedoffby'],
             ], 'Training Pathways', $result)
         ) {
             return;
@@ -335,20 +338,20 @@ final class learner_training {
             return;
         }
         $assignments = $DB->get_records_sql(
-            'SELECT a.*, p.name FROM {local_tp_assignments} a
-               JOIN {local_tp_pathways} p ON p.id = a.pathwayid WHERE a.userid = :userid',
+            'SELECT a.*, p.name FROM {' . $p . 'assignments} a
+               JOIN {' . $p . 'pathways} p ON p.id = a.pathwayid WHERE a.userid = :userid',
             ['userid' => $subject->id]
         );
         foreach ($assignments as $assignment) {
             $tasks = $DB->get_records_sql(
-                'SELECT t.* FROM {local_tp_tasks} t JOIN {local_tp_stages} s ON s.id = t.stageid
+                'SELECT t.* FROM {' . $p . 'tasks} t JOIN {' . $p . 'stages} s ON s.id = t.stageid
                   WHERE s.pathwayid = :pathwayid AND t.required = 1',
                 ['pathwayid' => $assignment->pathwayid]
             );
             $done = 0;
             $signoff = false;
             foreach ($tasks as $task) {
-                $progress = $DB->get_record('local_tp_progress', [
+                $progress = $DB->get_record($p . 'progress', [
                     'assignmentid' => $assignment->id, 'taskid' => $task->id, 'userid' => $subject->id,
                 ]);
                 if ($task->tasktype === 'course') {

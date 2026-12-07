@@ -8,6 +8,10 @@ All notable changes to this plugin are listed here.
 - Code-quality release: passes Moodle's plugin checks (coding style, documentation comments,
   stylesheet). No changes to features or settings.
 
+### Fixed
+- Works with Training Pathways 1.1.1 and later, which renamed its database tables. Older
+  Training Pathways versions keep working too.
+
 ## [1.2.0] - 2026-11-26
 
 ### Added
