@@ -18,6 +18,8 @@ namespace local_trainingmatrix;
 
 use local_trainingmatrix\local\byok;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(byok::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(local\ai_client::class)]
 /**
  * Tests for generating competencies on the site's own AI.
  *
@@ -27,8 +29,6 @@ use local_trainingmatrix\local\byok;
  * @covers     \local_trainingmatrix\local\byok
  * @covers     \local_trainingmatrix\local\ai_client
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(byok::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(local\ai_client::class)]
 final class byok_test extends \advanced_testcase {
     /** @var string A Markdown code fence (three backticks). */
     private const FENCE = "\x60\x60\x60";

@@ -2,6 +2,12 @@
 
 All notable changes to this plugin are listed here.
 
+## [1.2.1] - 2026-12-07
+
+### Changed
+- Code-quality release: passes Moodle's plugin checks (coding style, documentation comments,
+  stylesheet). No changes to features or settings.
+
 ## [1.2.0] - 2026-11-26
 
 ### Added

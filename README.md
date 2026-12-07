@@ -1,5 +1,11 @@
 # AI Training Matrix
 
+## Summary
+
+Organise staff training requirements by department, position and competency in Moodle.
+
+## Description
+
 AI Training Matrix organises staff training requirements by department, position
 and competency, and gives learners a personal My Training view of their courses
 and available training evidence.
