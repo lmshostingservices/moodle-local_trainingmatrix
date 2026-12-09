@@ -81,5 +81,19 @@ function xmldb_local_trainingmatrix_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026111301, 'local', 'trainingmatrix');
     }
 
+    if ($oldversion < 2026121000) {
+        // 1.3.0: a competency can be met by a licence or ticket held in Client Portal, not only by a course.
+        $table = new xmldb_table('local_trainingmatrix_compl');
+        $field = new xmldb_field('source', XMLDB_TYPE_CHAR, '10', null, XMLDB_NOTNULL, null, 'course', 'notified');
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+        $field = new xmldb_field('ticketid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0', 'source');
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+        upgrade_plugin_savepoint(true, 2026121000, 'local', 'trainingmatrix');
+    }
+
     return true;
 }
