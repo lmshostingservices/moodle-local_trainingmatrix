@@ -258,7 +258,10 @@ if ($compliance && !empty($compliance['competencies'])) {
         echo html_writer::tag('td', html_writer::tag('span', $statuslabel, ['class' => 'tm-badge ' . $statusclass]));
 
         $actionbtn = '-';
-        if ($courselink && $courselink->courseid) {
+        if ($comp->completion && ($comp->completion->source ?? 'course') === 'ticket') {
+            // Met by a licence or ticket held in Client Portal.
+            $actionbtn = html_writer::tag('span', get_string('source_ticket', 'local_trainingmatrix'), ['class' => 'tm-badge']);
+        } else if ($courselink && $courselink->courseid) {
             if ($comp->status === 'not_started' || $comp->status === 'in_progress') {
                 $actionbtn = html_writer::link(
                     new moodle_url('/course/view.php', ['id' => $courselink->courseid]),

@@ -329,6 +329,7 @@ $string['send_reminder'] = 'Send Reminder';
 $string['settings'] = 'Settings';
 $string['site_id'] = 'Site ID';
 $string['site_id_desc'] = 'Your unique Site ID from lms-labs.com';
+$string['source_ticket'] = 'Met by a licence or ticket';
 $string['staff'] = 'Staff';
 $string['staff_duplicateactive'] = 'This user already has an active staff record. Edit that record or make it inactive first.';
 $string['staff_enrolled'] = 'Staff enrolled in required courses';

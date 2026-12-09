@@ -43,7 +43,7 @@ class provider implements
         'local_trainingmatrix_staff' => ['userid', 'positionid', 'departmentid', 'startdate', 'enddate',
             'status', 'managerid', 'employeeid', 'clientid', 'timecreated', 'timemodified'],
         'local_trainingmatrix_compl' => ['userid', 'competencyid', 'courseid', 'completiondate',
-            'expirydate', 'status', 'progress', 'notified', 'timecreated', 'timemodified'],
+            'expirydate', 'status', 'progress', 'notified', 'source', 'ticketid', 'timecreated', 'timemodified'],
         'local_trainingmatrix_notif' => ['userid', 'completionid', 'type', 'subject', 'message',
             'sent', 'timecreated', 'timesent'],
     ];

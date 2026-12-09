@@ -2,6 +2,14 @@
 
 All notable changes to this plugin are listed here.
 
+## [1.3.0] - 2026-12-10
+
+### Added
+- A competency can be met by a licence or ticket held in Client Portal 2.5 (for example a Working at Heights ticket), not only by a course. Client Portal keeps it up to date: met while the ticket is valid, expiring soon, then expired. The staff view shows "Met by a licence or ticket".
+
+### Upgrade notes
+- Adds two fields to completion records (`source`, `ticketid`). Existing records are course records. Expiry emails for ticket-based records come from Client Portal, not Training Matrix, so nobody gets two.
+
 ## [1.2.1] - 2026-12-07
 
 ### Changed
